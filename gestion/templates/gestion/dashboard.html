@@ -1,0 +1,66 @@
+{% extends 'gestion/layout.html' %}
+{% load static %}
+{% block content %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h5>Livres Dispos</h5>
+            <h2>{{ nb_dispo }}</h2>
+        </div>
+        <div class="stat-card">
+            <h5>Auteur Vedette</h5>
+            <h2>{{ top_auteur }}</h2>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Liste des Livres</h3>
+        <a href="{% url 'ajouter_livre' %}" class="btn btn-add">+ AJOUTER</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in page_obj %}
+            <tr>
+                <td>{{ l.titre }}</td>
+                <td>{{ l.auteur }}</td>
+                <td>
+                    {% if l.est_dispo %}
+                        <span class="badge dispo">Disponible</span>
+                    {% else %}
+                        <span class="badge occupe">Emprunté</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if l.est_dispo %}
+                        <a href="{% url 'emprunter_livre' l.id %}" class="btn btn-add">Emprunter</a>
+                    {% else %}
+                        <a href="{% url 'rendre_livre' l.id %}" class="btn btn-return">Rendre</a>
+                    {% endif %}
+
+                    <a href="{% url 'supprimer_livre' l.id %}" class="btn btn-delete" onclick="return confirm('Supprimer ?')">X</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="page-link">Précédent</a>
+        {% endif %}
+
+        <span class="current-page">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="page-link">Suivant</a>
+        {% endif %}
+    </div>
+{% endblock %}

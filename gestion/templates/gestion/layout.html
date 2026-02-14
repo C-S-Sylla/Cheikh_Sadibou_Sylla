@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Bibliothèque</title>
+    <link rel="stylesheet" href="{% static 'gestion/css/cssylla.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Bibliothèque Sylla</h1>
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer style="text-align: center; margin-top: 50px; color: #4ac1f7; font-size: 0.8em;">
+            &copy; 2026 - CSSylla - pas touche !
+        </footer>
+    </div>
+</body>
+</html>
